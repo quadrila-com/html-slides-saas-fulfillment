@@ -19,7 +19,7 @@ export async function begin(req,e,kind){
   const token=kind==="landing"?url.searchParams.get("token"):null
   if(token?.length>10000)fail(400,"Invalid purchase token.")
   await sql(e,"INSERT INTO flows VALUES(?,?,unixepoch()+900)",state,JSON.stringify({kind,verifier,nonce,token,browser:await digest(browser)})).run()
-  const params=new URLSearchParams({client_id:client,response_type:"code",redirect_uri:e.ORIGIN+"/auth/"+kind+"/callback",response_mode:"query",scope:"openid profile",state,nonce,code_challenge:await digest(verifier),code_challenge_method:"S256",prompt:"select_account"})
+  const params=new URLSearchParams({client_id:client,response_type:"code",redirect_uri:e.ORIGIN+"/auth/"+kind+"/callback",response_mode:"query",scope:"openid profile email",state,nonce,code_challenge:await digest(verifier),code_challenge_method:"S256",prompt:"select_account"})
   return redirect(login+"/common/oauth2/v2.0/authorize?"+params,[lockCookie("__Host-qflow",browser,900)])
 }
 export async function callback(req,e,kind){
@@ -47,14 +47,14 @@ export async function callback(req,e,kind){
     const keys=createRemoteJWKSet(new URL(login+"/"+tid+"/discovery/v2.0/keys"))
     const {payload:p}=await jwtVerify(id_token,keys,{issuer:login+"/"+tid+"/v2.0",audience:client,algorithms:["RS256"],requiredClaims:["exp","iat","oid","nonce"]})
     if(p.nonce!==f.nonce||p.tid!==tid||!guid(p.oid))throw Error()
-    principal={tenant:tid.toLowerCase(),oid:p.oid.toLowerCase()}
+    principal={tenant:tid.toLowerCase(),oid:p.oid.toLowerCase(),email:typeof p.email==="string"?p.email:typeof p.preferred_username==="string"?p.preferred_username:null}
   }catch{fail(403,"Microsoft identity could not be verified.")}
   if(kind==="landing"&&principal.tenant===personalTenant)fail(403,"Open the Marketplace configuration link with your purchasing organization account.")
   const ticket=random()
   await sql(e,"INSERT INTO sessions VALUES(?,?,?,?,unixepoch()+?)",await digest(ticket),principal.tenant,principal.oid,kind,kind==="addin"?120:3600).run()
   const cookies=[lockCookie("__Host-qflow","",0)]
   if(kind==="addin"){
-    await sql(e,"INSERT OR IGNORE INTO authors VALUES(?,?,unixepoch())",principal.tenant,principal.oid).run()
+    await sql(e,"INSERT INTO authors (tenant,oid,started,email) VALUES(?,?,unixepoch(),?) ON CONFLICT(tenant,oid) DO UPDATE SET email=excluded.email",principal.tenant,principal.oid,principal.email).run()
     return redirect("/dialog.html#"+ticket,cookies)
   }
   cookies.push(lockCookie("__Host-qmanage",ticket,3600))
