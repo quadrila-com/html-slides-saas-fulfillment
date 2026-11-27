@@ -1,7 +1,30 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Quadrila sign-in</title><script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script></head><body><p>Completing Microsoft sign-in…</p><script>
-const ticket=location.hash.slice(1);
-if(ticket){
-  history.replaceState(null,"","/dialog.html");
-  Office.onReady(()=>Office.context.ui.messageParent(ticket,{targetOrigin:location.origin}));
-}else{location.replace("/auth/addin/start")}
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <title>Quadrila sign-in</title>
+  <script>
+    const ticket = location.hash.slice(1);
+    if (ticket) history.replaceState(null, "", location.pathname + location.search);
+  </script>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+  <p id="status">Completing Microsoft sign-in…</p>
+  <script>
+    if (ticket) {
+      const showRetry = () => {
+        document.getElementById("status").textContent =
+          "PowerPoint could not finish sign-in. Close this window and sign in again from HTML Slides.";
+      };
+      setTimeout(showRetry, 15000);
+      Office.onReady().then(() => {
+        Office.context.ui.messageParent(ticket, { targetOrigin: location.origin });
+      }).catch(showRetry);
+    } else {
+      location.replace("/auth/addin/start");
+    }
+  </script>
+</body>
+</html>
