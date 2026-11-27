@@ -28,13 +28,13 @@
     {
       "binding": "DB",
       "database_name": "quadrila-slides",
-      "database_id": "REPLACE_WITH_D1_ID"
+      "database_id": "6b1b3c12-9996-4412-b35a-30c817ec22b0"
     }
   ],
   "kv_namespaces": [
     {
       "binding": "CACHE",
-      "id": "REPLACE_WITH_KV_ID"
+      "id": "1127c85d7ada45e2ab0e33bce54269cc"
     }
   ],
   "vars": {
@@ -43,8 +43,8 @@
     "ADDIN_ID": "f5fd980e-a313-41ca-a503-0980d935a579",
     "LANDING_ID": "078eb80e-fda9-4ed2-8255-61766c3845db",
     "FULFILLMENT_ID": "7b93790b-6403-4054-89de-90b685ec6bf9",
-    "OFFER": "SET_PARTNER_CENTER_OFFER_ID",
-    "PLAN": "SET_PARTNER_CENTER_PLAN_ID",
-    "PUBLISHER": "SET_PARTNER_CENTER_PUBLISHER_ID"
+    "OFFER": "html-slides-for-powerpoint",
+    "PLAN": "author",
+    "PUBLISHER": "quadrila1581455952462"
   }
 }
