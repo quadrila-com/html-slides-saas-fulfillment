@@ -1,0 +1,50 @@
+{
+  "name": "html-slides-saas-fulfillment",
+  "main": "src/index.js",
+  "compatibility_date": "2025-11-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "addin.quadrila.com",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none"
+  },
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "quadrila-slides",
+      "database_id": "REPLACE_WITH_D1_ID"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "CACHE",
+      "id": "REPLACE_WITH_KV_ID"
+    }
+  ],
+  "vars": {
+    "ORIGIN": "https://addin.quadrila.com",
+    "TENANT": "6f14ef82-b29c-4b7a-8ac5-74003d9ae49d",
+    "ADDIN_ID": "f5fd980e-a313-41ca-a503-0980d935a579",
+    "LANDING_ID": "078eb80e-fda9-4ed2-8255-61766c3845db",
+    "FULFILLMENT_ID": "7b93790b-6403-4054-89de-90b685ec6bf9",
+    "OFFER": "SET_PARTNER_CENTER_OFFER_ID",
+    "PLAN": "SET_PARTNER_CENTER_PLAN_ID",
+    "PUBLISHER": "SET_PARTNER_CENTER_PUBLISHER_ID"
+  }
+}

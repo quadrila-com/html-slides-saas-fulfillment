@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Quadrila sign-in</title><script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script></head><body><p>Completing Microsoft sign-in…</p><script>
+const ticket=location.hash.slice(1);
+if(ticket){
+  history.replaceState(null,"","/dialog.html");
+  Office.onReady(()=>Office.context.ui.messageParent(ticket,{targetOrigin:location.origin}));
+}else{location.replace("/auth/addin/start")}
+</script></body></html>

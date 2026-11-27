@@ -1,0 +1,9 @@
+/*
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+/dialog.html
+  Cache-Control: no-store
+/manage.html
+  Cache-Control: no-store
+/taskpane.html
+  Cache-Control: no-cache

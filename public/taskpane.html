@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quadrila HTML Slides</title><link rel="stylesheet" href="/app.css"><script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script></head><body><header class="account"><strong>Quadrila HTML Slides</strong><p id="access" role="status">Opening PowerPoint…</p><button id="login" hidden>Sign in with Microsoft</button> <button id="logout" hidden>Sign out</button> <a id="upgrade" hidden href="https://www.quadrila.com" target="_blank" rel="noopener">Upgrade</a><details id="identity" hidden><summary>Seat assignment details</summary><code id="authorId"></code></details></header><main id="editor" hidden><section class="pane">
+  <h2>HTML to PowerPoint slide</h2>
+  <p class="hint">The editor follows your slide selection. Edit, then press Update selected slide.</p>
+
+  <div class="editor">
+    <div id="gutter" class="gutter"></div>
+    <div class="code">
+      <div id="mirror" class="mirror"></div>
+      <textarea id="htmlInput" spellcheck="false" autocapitalize="off"
+                autocorrect="off" wrap="off"
+                placeholder="Paste your complete HTML here"></textarea>
+    </div>
+  </div>
+
+  <div class="strip">
+    <span id="stateDot" class="dot idle"></span>
+    <span id="stateText">No slide selected</span>
+    <span id="count"></span>
+  </div>
+
+  <button id="btnGo" class="ms-Button ms-Button--primary go">Create slide</button>
+  <button id="btnUpdate" class="ms-Button upd">Update selected slide</button>
+  <div id="status" class="status"></div>
+
+  <div class="row2">
+    <button id="btnSample" class="ms-Button">Samples and help</button>
+  </div>
+
+  <div id="log"></div>
+
+  <div id="gallery" class="gallery">
+    <div id="galleryBackdrop" class="gallery-backdrop"></div>
+    <div class="gallery-panel" role="dialog" aria-label="Samples and help">
+      <header class="gallery-head">
+        <div>
+          <p class="gallery-kicker">Start from a sample</p>
+          <h3 class="gallery-title">Samples and help</h3>
+        </div>
+        <button id="galleryClose" class="gallery-x" aria-label="Close">&#215;</button>
+      </header>
+
+      <div id="chips" class="chips"></div>
+      <div id="galleryList" class="gallery-list"></div>
+
+      <footer class="gallery-foot">
+        <div id="libRow" class="lib-row" style="display:none">
+          <span id="libNote" class="lib-note"></span>
+        </div>
+        <div class="gallery-links">
+          <button id="libRefresh" class="link-btn">Refresh samples</button>
+        </div>
+        <div class="gallery-links">
+          <button id="lnkDocs" class="link-btn">Documentation</button>
+          <button id="lnkSite" class="link-btn">Website</button>
+          <button id="lnkSupport" class="link-btn">Support</button>
+          <button id="lnkStore" class="link-btn">Rate the add-in</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+</section>
+</main><script type="module" src="/taskpane.js"></script></body></html>
