@@ -32,7 +32,12 @@ export async function callback(req,e,kind){
   if(!used.meta.changes||!u.searchParams.get("code"))fail(400,"Sign-in was cancelled or already used.")
   const client=kind==="addin"?e.ADDIN_ID:e.LANDING_ID
   const response=await fetch(login+"/common/oauth2/v2.0/token",{method:"POST",body:new URLSearchParams({client_id:client,client_secret:kind==="addin"?e.ADDIN_SECRET:e.LANDING_SECRET,code:u.searchParams.get("code"),code_verifier:f.verifier,grant_type:"authorization_code",redirect_uri:e.ORIGIN+"/auth/"+kind+"/callback"})})
-  if(!response.ok)fail(502,"Microsoft sign-in failed. Check the Web redirect URI and Worker credential.")
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}))
+    const code = error?.error_codes?.find?.(Number.isSafeInteger)
+    const reason = code ? "AADSTS" + code : "HTTP " + response.status
+    fail(502, "Microsoft rejected the sign-in code exchange (" + reason + ").")
+  }
   const {id_token}=await response.json()
   let principal
   try{
