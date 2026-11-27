@@ -55,7 +55,12 @@ export default {
   async fetch(req,env){
     try{return await route(req,env)}catch(err){
       if(!err.status)console.error("Request failed",new URL(req.url).pathname,err.name)
-      return json({error:err.status?err.message:"The service could not complete the request."},err.status||500)
+      const message=err.status?err.message:"The service could not complete the request."
+      if(new URL(req.url).pathname.startsWith("/auth/")){
+        const safe=message.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+        return new Response('<!doctype html><html><head><meta charset="utf-8"><title>Quadrila sign-in</title><script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script></head><body style="font-family:Segoe UI;padding:24px"><h2>Sign-in could not finish</h2><p>'+safe+'</p><p>Close this window and sign in again.</p></body></html>',{status:err.status||500,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"}})
+      }
+      return json({error:message},err.status||500)
     }
   },
   async scheduled(event,env){await maintain(env)}
