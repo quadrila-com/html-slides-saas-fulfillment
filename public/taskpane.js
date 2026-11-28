@@ -1,11 +1,16 @@
 const el=id=>document.getElementById(id)
-let token=sessionStorage.getItem("quadrila.author"),loaded=false
+const previousSession = sessionStorage.getItem("quadrila.author")
+if (previousSession) {
+  if (!localStorage.getItem("quadrila.author")) localStorage.setItem("quadrila.author", previousSession)
+  sessionStorage.removeItem("quadrila.author")
+}
+let token=localStorage.getItem("quadrila.author"),loaded=false
 async function api(path,data){
   const options={headers:{}}
   if(token)options.headers.Authorization="Bearer "+token
   if(data!==undefined){options.method="POST";options.headers["Content-Type"]="application/json";options.body=JSON.stringify(data)}
   const res=await fetch(path,options), result=await res.json()
-  if(!res.ok){if(res.status===401){token=null;sessionStorage.removeItem("quadrila.author");signedOut()}throw Error(result.error)}
+  if(!res.ok){if(res.status===401){token=null;localStorage.removeItem("quadrila.author");signedOut()}throw Error(result.error)}
   return result
 }
 function signedOut(){
@@ -35,11 +40,11 @@ el("login").onclick=()=>{
     dialog.addEventHandler(Office.EventType.DialogMessageReceived,async event=>{
       dialog.close();el("login").disabled=false
       if(event.origin&&event.origin!==location.origin)return
-      try{token=(await api("/api/redeem",{ticket:event.message})).token;sessionStorage.setItem("quadrila.author",token);await refresh()}catch(err){report(err)}
+      try{token=(await api("/api/redeem",{ticket:event.message})).token;localStorage.setItem("quadrila.author",token);await refresh()}catch(err){report(err)}
     })
   })
 }
-el("logout").onclick=async()=>{try{await api("/api/logout",{});token=null;sessionStorage.removeItem("quadrila.author");signedOut()}catch(err){report(err)}}
+el("logout").onclick=async()=>{try{await api("/api/logout",{});token=null;localStorage.removeItem("quadrila.author");signedOut()}catch(err){report(err)}}
 Office.onReady(async info=>{
   if(info.host!==Office.HostType.PowerPoint){el("access").textContent="Open this add-in in PowerPoint to create or edit slides.";return}
   await refresh().catch(report)
