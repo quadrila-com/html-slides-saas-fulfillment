@@ -137,3 +137,19 @@ body.authenticated .account{min-height:0;background:#eef6f3;color:#173632}body.a
 @media(max-height:440px){.welcome{margin-top:55px}.welcome-art{transform:scale(.7);transform-origin:top right}.welcome-copy{margin-bottom:12px}.account-content{padding-bottom:14px}.welcome-foot{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){.account #login{transition:none}}
 .account #login[hidden]{display:none!important}
+
+body.authenticated { background: #f4f9f7; }
+#editor .pane { background: #f4f9f7; color: #173632; }
+#editor .hint { color: #324f4b; line-height: 1.5; font-size: 13px; }
+#editor .strip {
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  margin: 6px 0 0;
+  border-radius: 6px;
+  background: #e0efea;
+  color: #224b44;
+  font-size: 12px;
+  line-height: 1.45;
+}
+#editor #count { white-space: nowrap; font-variant-numeric: tabular-nums; }
+#editor .dot.idle { background: #56766e; }
