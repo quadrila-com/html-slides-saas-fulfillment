@@ -8,13 +8,32 @@
     const ticket = location.hash.slice(1);
     if (ticket) history.replaceState(null, "", location.pathname + location.search);
   </script>
-  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/app.css">
+  <style>
+    body { margin: 0; font-family: "Segoe UI", sans-serif; }
+    .signin { display: grid; align-content: center; justify-items: start; padding: clamp(24px, 8vw, 88px); }
+    .signin h1 { position: relative; max-width: 18ch; margin: 28px 0 20px; font-size: clamp(26px, 5vw, 46px); line-height: 1.12; letter-spacing: -.035em; }
+    .progress { width: 112px; height: 3px; overflow: hidden; background: #95dac733; border-radius: 3px; }
+    .progress::after { content: ""; display: block; width: 45%; height: 100%; background: #9af0cb; animation: progress 1.6s ease-in-out infinite alternate; }
+    @keyframes progress { to { transform: translateX(122%); } }
+    @media (prefers-reduced-motion: reduce) { .progress::after { animation: none; } }
+  </style>
 </head>
 <body>
-  <p id="status">Completing Microsoft sign-in…</p>
+  <main class="account signin">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">Q</span> <span>QUADRILA <span class="brand-sub">/ HTML SLIDES</span></span></div>
+    <h1 id="status" role="status">Opening Microsoft sign-in…</h1>
+    <div class="progress" aria-hidden="true"></div>
+  </main>
+  <script>
+    if (ticket) document.getElementById("status").textContent = "Completing Microsoft sign-in…";
+  </script>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
   <script>
     if (ticket) {
       const showRetry = () => {
+        document.querySelector(".progress").hidden = true;
         document.getElementById("status").textContent =
           "PowerPoint could not finish sign-in. Close this window and sign in again from HTML Slides.";
       };
