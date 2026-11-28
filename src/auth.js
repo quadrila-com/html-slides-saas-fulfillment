@@ -73,6 +73,6 @@ export async function redeem(e,ticket){
   const user=await sql(e,"DELETE FROM sessions WHERE hash=? AND kind='addin' AND expires>unixepoch() RETURNING tenant,oid",await digest(ticket)).first()
   if(!user)fail(401,"Sign-in ticket expired.")
   const token=random()
-  await sql(e,"INSERT INTO sessions VALUES(?,?,?,?,unixepoch()+28800)",await digest(token),user.tenant,user.oid,"author").run()
+  await sql(e,"INSERT INTO sessions VALUES(?,?,?,?,unixepoch()+?)",await digest(token),user.tenant,user.oid,"author",30 * 24 * 60 * 60).run()
   return {token}
 }
