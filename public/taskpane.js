@@ -10,7 +10,7 @@ async function api(path,data){
 }
 function signedOut(){
   document.body.classList.remove('authenticated')
-  el("login").hidden=false;el("logout").hidden=true;el("editor").hidden=true;el("upgrade").hidden=true;el("identity").hidden=true
+  el("login").hidden=false;el("logout").hidden=true;el("editor").hidden=true;el("upgrade").hidden=true
   el("access").textContent="Sign in to start your seven day trial"
 }
 async function refresh(){
@@ -18,7 +18,7 @@ async function refresh(){
   const a=await api("/api/access")
   el("access").textContent=a.mode==="paid"?"Author seat active":a.mode==="trial"?"Trial ends "+new Date(a.ends*1000).toLocaleString():"Your seven-day trial has ended. Upgrade to continue authoring."
   document.body.classList.add('authenticated')
-  el("login").hidden=true;el("logout").hidden=false;el("identity").hidden=false;el("authorId").textContent="Author object ID: "+a.oid+" • Tenant: "+a.tenant
+  el("login").hidden=true;el("logout").hidden=false
   el("upgrade").hidden=a.mode!=="expired";el("editor").hidden=a.mode==="expired"
   if(a.mode!=="expired"&&!loaded){await import("./editor.js");loaded=true}
 }
