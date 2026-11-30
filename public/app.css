@@ -153,3 +153,16 @@ body.authenticated { background: #f4f9f7; }
 }
 #editor #count { white-space: nowrap; font-variant-numeric: tabular-nums; }
 #editor .dot.idle { background: #56766e; }
+
+body.authenticated.expired .account { min-height: 100vh; background: linear-gradient(150deg,#071e2d,#103d40); color:#f4fffb; }
+body.authenticated.expired .account-content { display:flex; flex-direction:column; padding:28px 24px; }
+body.authenticated.expired .brand, body.authenticated.expired .brand-sub { color:#d6f6e9; }
+body.authenticated.expired .welcome { margin-top:64px; }
+body.authenticated.expired .trial-line { color:#fff; }
+body.expired #access { font-size:30px; font-weight:700; line-height:1.15; letter-spacing:-.025em; }
+body.expired .trial-icon { display:none; }
+.upgrade-copy { color:#c0dcd6; font-size:16px; line-height:1.6; margin:12px 0 28px; }
+body.expired #upgrade { order:2; display:block; padding:15px 20px; border-radius:10px; background:#a6f1d2; color:#10372f; text-align:center; text-decoration:none; font-weight:700; }
+body.expired #upgrade:hover { background:#c1ffe4; }
+body.expired #logout { order:3; align-self:center; margin-top:18px; padding:8px 16px; border:0; background:transparent; color:#c0dcd6; cursor:pointer; }
+#upgrade[hidden], .upgrade-copy[hidden] { display:none!important; }
