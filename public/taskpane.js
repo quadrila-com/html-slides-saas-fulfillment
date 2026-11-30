@@ -14,15 +14,18 @@ async function api(path,data){
   return result
 }
 function signedOut(){
-  document.body.classList.remove('authenticated')
+  document.body.classList.remove('authenticated', 'expired')
+  el("upgradeCopy").hidden=true
   el("login").hidden=false;el("logout").hidden=true;el("editor").hidden=true;el("upgrade").hidden=true
   el("access").textContent="Sign in to start your seven day trial"
 }
 async function refresh(){
   if(!token)return signedOut()
   const a=await api("/api/access")
-  el("access").textContent=a.mode==="paid"?"Author seat active":a.mode==="trial"?"Trial ends "+new Date(a.ends*1000).toLocaleString():"Your seven-day trial has ended. Upgrade to continue authoring."
+  el("access").textContent=a.mode==="paid"?"Author seat active":a.mode==="trial"?"Trial ends "+new Date(a.ends*1000).toLocaleString():"Your trial has ended"
   document.body.classList.add('authenticated')
+  document.body.classList.toggle('expired', a.mode === 'expired')
+  el("upgradeCopy").hidden = a.mode !== 'expired'
   el("login").hidden=true;el("logout").hidden=false
   el("upgrade").hidden=a.mode!=="expired";el("editor").hidden=a.mode==="expired"
   if(a.mode!=="expired"&&!loaded){await import("./editor.js");loaded=true}
@@ -43,6 +46,14 @@ el("login").onclick=()=>{
       try{token=(await api("/api/redeem",{ticket:event.message})).token;localStorage.setItem("quadrila.author",token);await refresh()}catch(err){report(err)}
     })
   })
+}
+el("upgrade").onclick = event => {
+  event.preventDefault()
+  try {
+    Office.context.ui.openBrowserWindow("https://www.quadrila.com/html-slides")
+  } catch {
+    report(new Error("Open https://www.quadrila.com/html-slides in your browser to upgrade."))
+  }
 }
 el("logout").onclick=async()=>{try{await api("/api/logout",{});token=null;localStorage.removeItem("quadrila.author");signedOut()}catch(err){report(err)}}
 Office.onReady(async info=>{
